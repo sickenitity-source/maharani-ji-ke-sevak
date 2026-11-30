@@ -1,0 +1,551 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Maharani Ji ❤️</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Kalam:wght@400;700&family=Nunito:wght@400;600;700;800&display=swap');
+
+:root {
+  --pink: #f5cbd5;
+  --rose: #c8758e;
+  --dark: #754a5a;
+  --cream: #fff9f3;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: #f9e9ec;
+  color: var(--dark);
+  font-family: 'Nunito', sans-serif;
+  overflow-x: hidden;
+}
+
+button { font-family: inherit; cursor: pointer; border: none; }
+
+.hero {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 25px;
+  background:
+    radial-gradient(circle at 15% 20%, #fff7e6, transparent 35%),
+    radial-gradient(circle at 85% 80%, #f1c1d0, transparent 40%),
+    #fae8ed;
+  position: relative;
+}
+
+.hero-content { max-width: 650px; }
+
+.sticker {
+  background: white;
+  padding: 10px 20px;
+  display: inline-block;
+  border-radius: 30px;
+  font-size: 13px;
+  transform: rotate(-3deg);
+  margin-bottom: 25px;
+}
+
+h1, h2, .hand {
+  font-family: 'Kalam', cursive;
+}
+
+.hero h1 {
+  color: #b86c83;
+  font-size: clamp(45px, 10vw, 75px);
+}
+
+.hero p {
+  font-family: 'Kalam', cursive;
+  font-size: 21px;
+  margin: 15px 0 25px;
+}
+
+.btn {
+  background: #cb8297;
+  color: white;
+  padding: 14px 27px;
+  border-radius: 30px;
+  font-size: 15px;
+  box-shadow: 0 5px 15px #bb718533;
+  transition: .3s;
+}
+
+.btn:hover { transform: translateY(-4px); }
+
+.section {
+  max-width: 900px;
+  margin: auto;
+  padding: 75px 20px;
+}
+
+.heading {
+  text-align: center;
+  font-size: 36px;
+  color: #b86c83;
+  margin-bottom: 8px;
+}
+
+.subheading {
+  text-align: center;
+  color: #a47a87;
+  font-size: 14px;
+  margin-bottom: 35px;
+}
+
+.paper {
+  background: var(--cream);
+  padding: 35px;
+  max-width: 680px;
+  margin: auto;
+  box-shadow: 3px 7px 20px #87546618;
+  position: relative;
+  transform: rotate(-.5deg);
+  border-radius: 4px;
+}
+
+.paper::before {
+  content: "";
+  position: absolute;
+  width: 90px;
+  height: 23px;
+  background: #edb7c6aa;
+  top: -10px;
+  left: 40%;
+  transform: rotate(-4deg);
+}
+
+.letter {
+  font-family: 'Kalam', cursive;
+  font-size: 19px;
+  line-height: 2;
+  white-space: pre-line;
+}
+
+.signature {
+  text-align: right;
+  margin-top: 25px;
+  color: #c16f88;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 25px;
+}
+
+.polaroid {
+  background: white;
+  padding: 12px 12px 22px;
+  text-align: center;
+  box-shadow: 2px 5px 15px #81556820;
+  transform: rotate(var(--angle));
+  transition: .3s;
+}
+
+.polaroid:hover {
+  transform: rotate(0) translateY(-7px);
+}
+
+.polaroid img {
+  width: 100%;
+  height: 210px;
+  object-fit: cover;
+}
+
+.placeholder {
+  height: 210px;
+  display: grid;
+  place-items: center;
+  background: linear-gradient(140deg,#f8dce4,#f6e7d8);
+  font-size: 55px;
+}
+
+.polaroid p {
+  font-family: 'Kalam', cursive;
+  font-size: 17px;
+  margin-top: 12px;
+}
+
+.center { text-align: center; }
+
+.box {
+  background: white;
+  border-radius: 18px;
+  padding: 28px;
+  max-width: 600px;
+  margin: auto;
+  text-align: center;
+  box-shadow: 0 5px 20px #87546612;
+}
+
+.moods {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  margin: 25px 0;
+}
+
+.mood {
+  background: #fff2f5;
+  border: 2px solid transparent;
+  border-radius: 15px;
+  padding: 13px;
+  font-size: 25px;
+}
+
+.mood span {
+  display: block;
+  font-size: 12px;
+}
+
+.mood.active { border-color: #cf8298; }
+
+.message {
+  font-family: 'Kalam', cursive;
+  font-size: 19px;
+  min-height: 70px;
+  margin-top: 15px;
+}
+
+.care {
+  max-width: 550px;
+  margin: auto;
+}
+
+.care label {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: white;
+  border-radius: 12px;
+  padding: 16px;
+  margin: 10px 0;
+  font-family: 'Kalam', cursive;
+  font-size: 17px;
+}
+
+.care input { accent-color: #ca8196; }
+
+.secret {
+  display: none;
+  margin-top: 25px;
+  animation: appear .7s;
+}
+
+.footer {
+  text-align: center;
+  background: #f4d2dc;
+  padding: 50px 20px;
+  font-family: 'Kalam', cursive;
+  font-size: 20px;
+}
+
+.heart {
+  position: fixed;
+  bottom: -30px;
+  pointer-events: none;
+  z-index: 100;
+  animation: float 3s ease-out forwards;
+}
+
+@keyframes float {
+  to { transform: translateY(-110vh) rotate(35deg); opacity: 0; }
+}
+
+@keyframes appear {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@media(max-width:600px) {
+  .section { padding: 55px 18px; }
+  .paper { padding: 25px; }
+  .letter { font-size: 17px; }
+}
+</style>
+</head>
+
+<body>
+
+<!-- WELCOME -->
+<header class="hero">
+  <div class="hero-content">
+    <div class="sticker">✿ A little something for someone special ✿</div>
+
+    <h1>Hiiii Maharani Jiii ❤️</h1>
+
+    <p>
+      Kya haal hai madam ji? 😭<br>
+      Aapke liye kuch banaya hai...
+    </p>
+
+    <button class="btn"
+      onclick="document.getElementById('letter').scrollIntoView()">
+      Open your little surprise 💌
+    </button>
+
+    <p style="font-size:13px;margin-top:45px">
+      Made with lots of love ❤️
+    </p>
+  </div>
+</header>
+
+<!-- PERSONAL LETTER -->
+<section class="section" id="letter">
+  <h2 class="heading">A letter for you 💌</h2>
+  <p class="subheading">Thoda sa pyaar, sirf aapke liye</p>
+
+  <div class="paper">
+    <div class="letter">Hiiii Maharani jiiii ❤️
+
+Pata hai jiii, bahut dard hai, mood swings hain, sab pe gussa bhi aata rehta hai aapko 😭
+
+Lekin mujhe pata hai meri Maharani ji bahut strong hain, thik hai na jiii?
+
+Aap ekdum apna dhyan rakhna jiii. Time pe kuch kha lena, thoda rest kar lena aur zyada tension mat lena.
+
+Aur jiii, ek baat batayein?
+
+Jis din Barki wala tha na, aap school se aate hue dikhi thi... meri smile control hi nahi ho rahi thi. Mummy bhi thi toh control karna pada 😭
+
+Lekin jiii, aap itni sundar dikh rahi thi ki kya hi batayein. Bas aapko dekh ke din ban gaya tha. ❤️
+
+Aur haan Maharani jiii, aapka ye sevak hamesha aapki seva mein haazir hai. 😭❤️
+
+Ab aap aaram kariye aur apna dhyan rakhiye jiii.
+
+Aapki smile bahut pyaari hai, lekin aapko har waqt smile karne ki zaroorat nahi hai.
+
+Take care meri Maharani jiii ❤️</div>
+
+    <p class="signature hand">
+      Aapka sevak ❤️
+    </p>
+  </div>
+</section>
+
+<!-- MEMORIES -->
+<section class="section">
+  <h2 class="heading">Our little memories 📸</h2>
+  <p class="subheading">Some moments worth keeping forever</p>
+
+  <div class="grid">
+
+    <div class="polaroid" style="--angle:-3deg">
+      <div class="placeholder">🌷</div>
+      <p>A special beginning</p>
+    </div>
+
+    <div class="polaroid" style="--angle:3deg">
+      <div class="placeholder">🧸</div>
+      <p>My favourite person</p>
+    </div>
+
+    <div class="polaroid" style="--angle:-2deg">
+      <div class="placeholder">❤️</div>
+      <p>More memories to come</p>
+    </div>
+
+  </div>
+</section>
+
+<!-- MOOD SELECTOR -->
+<section class="section">
+  <h2 class="heading">Maharani ji ka mood? 🌸</h2>
+  <p class="subheading">Aaj kya chal raha hai ji?</p>
+
+  <div class="box">
+    <div class="moods">
+      <button class="mood" onclick="mood(this,'happy')">😊<span>Happy</span></button>
+      <button class="mood" onclick="mood(this,'sad')">🥺<span>Sad</span></button>
+      <button class="mood" onclick="mood(this,'angry')">😤<span>Gussa</span></button>
+      <button class="mood" onclick="mood(this,'tired')">😴<span>Tired</span></button>
+      <button class="mood" onclick="mood(this,'hug')">🫂<span>Hug</span></button>
+    </div>
+
+    <div class="message" id="moodMessage">
+      Pehle apna mood toh batayein Maharani ji ❤️
+    </div>
+  </div>
+</section>
+
+<!-- VIRTUAL HUG -->
+<section class="section">
+  <h2 class="heading">A virtual hug for you 🫂</h2>
+  <p class="subheading">Special delivery from your sevak</p>
+
+  <div class="box">
+    <div style="font-size:75px">🧸</div>
+    <p class="hand" id="hugText" style="font-size:21px;margin:20px">
+      Maharani ji, ek hug ho jaye?
+    </p>
+
+    <button class="btn" onclick="hug()">
+      Accept hug ❤️
+    </button>
+  </div>
+</section>
+
+<!-- FUN -->
+<section class="section">
+  <h2 class="heading">Thodi bakwaas bhi kar lete hain 😭</h2>
+  <p class="subheading">Because serious rehna zaroori nahi hai</p>
+
+  <div class="box">
+    <div style="font-size:55px">🐻</div>
+    <p class="hand" id="funText" style="font-size:21px;margin:20px">
+      Click kariye Maharani ji!
+    </p>
+
+    <button class="btn" onclick="fun()">Surprise me 😂</button>
+    <button class="btn" onclick="compliment()" style="margin:8px">
+      Compliment chahiye 🎀
+    </button>
+  </div>
+</section>
+
+<!-- CARE -->
+<section class="section">
+  <h2 class="heading">Thoda apna dhyan bhi rakhiye 🌼</h2>
+  <p class="subheading">Your sevak's little reminders</p>
+
+  <div class="care">
+    <label><input type="checkbox"> Paani pi lena ji 💧</label>
+    <label><input type="checkbox"> Kuch achha kha lena 🍲</label>
+    <label><input type="checkbox"> Thoda rest kar lena 🛏️</label>
+    <label><input type="checkbox"> Comfortable warm compress use karna 🌸</label>
+    <label><input type="checkbox"> Khud ko bhi time dena ❤️</label>
+  </div>
+
+  <p class="center" style="font-size:13px;margin-top:20px">
+    Agar pain bahut zyada ya unusual ho toh doctor se baat karna ji.
+  </p>
+</section>
+
+<!-- SECRET -->
+<section class="section">
+  <h2 class="heading">Ek last surprise 🤫</h2>
+  <p class="subheading">Isko sirf Maharani ji khol sakti hain</p>
+
+  <div class="box">
+    <div style="font-size:70px">🎁</div>
+
+    <button class="btn" onclick="secret()">
+      Open my surprise 💌
+    </button>
+
+    <div class="secret paper" id="secretLetter">
+      <h2 style="color:#bc7088;font-size:29px">
+        Maharani Jiii ❤️
+      </h2>
+
+      <p class="hand" style="font-size:19px;line-height:2;margin-top:15px">
+        Bas itna kehna tha...
+
+        Aap bahut special hain ji.
+        Aur aapko pata bhi nahi hai ki kabhi kabhi aapki ek chhoti si smile mera poora din bana deti hai.
+
+        Ab zyada emotional nahi karunga 😭
+
+        Apna dhyan rakhiye.
+        Aapka sevak hamesha haazir hai. ❤️
+      </p>
+    </div>
+  </div>
+</section>
+
+<footer class="footer">
+  <p>Made specially for Maharani Jiii ❤️</p>
+  <p style="font-size:15px;margin-top:12px">
+    From your sevak, Shiv.
+  </p>
+  <p style="font-size:12px;margin-top:25px">
+    One little website, lots of love. 🌷
+  </p>
+</footer>
+
+<script>
+const messages = {
+  happy: "Areyyy wahhh Maharani ji khush hain! Aise hi haste rahiye 😭❤️",
+  sad: "Koi baat nahi ji. Aaj thoda difficult hai toh hone dijiye. Apna dhyan rakhiye. 🫂",
+  angry: "Aaj toh Maharani ji ka gussa high level pe hai 😭 Thoda rest kariye ji.",
+  tired: "Bas ab kuch nahi karna. Aaram kariye Maharani ji. 🧸",
+  hug: "Aapke liye ek bahut bada huggg! ❤️🫂"
+};
+
+function mood(button, type) {
+  document.querySelectorAll('.mood').forEach(b => b.classList.remove('active'));
+  button.classList.add('active');
+  document.getElementById('moodMessage').textContent = messages[type];
+  if(type === 'hug') hearts();
+}
+
+function hearts() {
+  const symbols = ['❤️','💕','🌸','💗','✨'];
+
+  for(let i=0; i<20; i++) {
+    const el = document.createElement('div');
+    el.className = 'heart';
+    el.textContent = symbols[Math.floor(Math.random()*symbols.length)];
+    el.style.left = Math.random()*100 + 'vw';
+    el.style.animationDelay = Math.random() + 's';
+    el.style.fontSize = (16 + Math.random()*18) + 'px';
+
+    document.body.appendChild(el);
+    setTimeout(() => el.remove(), 3500);
+  }
+}
+
+function hug() {
+  document.getElementById('hugText').textContent =
+    'HUGGGGG! 🫂❤️ Maharani ji ke liye special delivery!';
+  hearts();
+}
+
+const jokes = [
+  "Maharani ji ka order hai: Aaj duniya ki tension band! 😭",
+  "Aapko pata hai? Aapka sevak aaj bhi aapki tareef karne ka bahana dhoond raha hai.",
+  "Breaking news: Maharani ji officially sabse cute hain. 😂",
+  "Aaj ka mission: Thoda rest, thoda khana aur bahut saara pyaar. ❤️"
+];
+
+const compliments = [
+  "Aapki smile sach mein bahut pyaari hai ji. ❤️",
+  "Aapko dekh ke din ban jaata hai, sach mein.",
+  "Maharani ji, aapki baatein hi alag hain. 🌷",
+  "Aap jitni pyaari hain, utni hi special bhi hain.",
+  "Aapki ek smile ke liye itni mehnat toh banti hai ji. 😭"
+];
+
+function fun() {
+  document.getElementById('funText').textContent =
+    jokes[Math.floor(Math.random()*jokes.length)];
+}
+
+function compliment() {
+  document.getElementById('funText').textContent =
+    compliments[Math.floor(Math.random()*compliments.length)];
+  hearts();
+}
+
+function secret() {
+  const el = document.getElementById('secretLetter');
+  el.style.display = 'block';
+  hearts();
+  el.scrollIntoView({behavior:'smooth',block:'center'});
+}
+</script>
+
+</body>
+</html>
